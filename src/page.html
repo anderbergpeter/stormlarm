@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Stormlarm</title>
+<meta name="claude:search" content="Stormlarm, ett eget actionspel i C64 stil med 3D i 16 färger, CRT skärm och SID liknande musik. Du startar ett tungt stridsflygplan från ett fartygsdäck i storm, flyger lågt genom en fjord, anfaller ett berg, tar dig genom en tunnel och landar på däcket igen innan gryningen. Retro arkadspel, flygspel, shoot em up.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--ink:#e9e2d2;--dim:#a79f93;--amber:#f2c14a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#0b0910;color:var(--ink);font:600 14px/1.2 ui-rounded,"Avenir Next","Segoe UI",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#spel{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+nav{position:fixed;left:0;right:0;bottom:max(6px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px;pointer-events:none}
+nav button{pointer-events:auto;min-height:36px;padding:0 14px;border:0;border-radius:8px;background:transparent;color:var(--dim);font:inherit;cursor:pointer;touch-action:manipulation}
+nav button:hover{color:var(--ink);background:#ffffff14}
+button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.touch nav{bottom:auto;top:max(2px,env(safe-area-inset-top))}
+.touch nav button{min-height:44px;padding:0 10px}
+#stick,#eld{display:none;position:fixed;touch-action:none}
+.touch #stick,.touch #eld{display:block}
+#stick{left:max(14px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 50% 42%,#2a2529 0 38%,#17141a 39% 68%,#26212a 69%);box-shadow:inset 0 2px 0 #ffffff1c,0 6px 18px #0009}
+#knob{position:absolute;left:38px;top:38px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#ff9d8c 0 7%,#d43a34 26%,#8c1d22 78%);box-shadow:0 6px 10px #000a}
+#eld{right:max(18px,env(safe-area-inset-right));bottom:max(34px,env(safe-area-inset-bottom));width:112px;height:112px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 28%,#ffe9a6 0 6%,#f0b63a 24%,#b06f14 80%);box-shadow:0 0 0 9px #1b171d,0 0 0 11px #38313a,0 9px 20px #000b;color:#3a2206;font:800 18px/1 ui-rounded,system-ui,sans-serif}
+#eld:active{transform:translateY(3px);filter:brightness(1.12)}
+body.touch:not(.portrait) #stick{width:120px;height:120px}
+body.touch:not(.portrait) #knob{left:28px;top:28px}
+body.touch:not(.portrait) #eld{width:96px;height:96px}
+body.touch:not(.portrait) nav{left:auto;right:max(8px,env(safe-area-inset-right));flex-direction:column;align-items:flex-end;gap:0}
+body.touch:not(.portrait) nav button{min-height:40px}
+</style>
+</head>
+<body>
+<h1>Stormlarm, ett spel i C64 stil</h1>
+<canvas id="spel" aria-label="Spelskärm. Styr med piltangenterna och skjut med mellanslag."></canvas>
+<div id="stick" aria-hidden="true"><div id="knob"></div></div>
+<button id="eld" type="button">Fire</button>
+<nav aria-label="Inställningar">
+<button id="paus" type="button">Paus</button>
+<button id="ljud" type="button" aria-pressed="true">Ljud på</button>
+<button id="crt" type="button" aria-pressed="true">CRT på</button>
+<button id="full" type="button">Helskärm</button>
+</nav>
